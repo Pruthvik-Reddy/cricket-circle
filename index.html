@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cricket Circle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Private Cricket Match Circles</p>
+          <h1>Predictions, private groups, and match rooms built for your crew.</h1>
+          <p class="hero__text">
+            Cricket Circle gives small friend groups a clean place to gather around a match,
+            create private rooms, and get ready for predictions and replay later.
+          </p>
+        </div>
+        <div class="hero__panel surface">
+          <p class="panel-label">Phase 1 Includes</p>
+          <ul class="panel-list">
+            <li>Sign in and local session</li>
+            <li>Private group creation</li>
+            <li>Invite-code join flow</li>
+            <li>Manual match room setup</li>
+            <li>Upcoming, live, and completed views</li>
+          </ul>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="surface auth-card" id="auth-card">
+          <div class="section-heading">
+            <p class="section-kicker">Start Here</p>
+            <h2>Sign in to your cricket circle</h2>
+          </div>
+          <form id="sign-in-form" class="stack">
+            <label class="field">
+              <span>Display name</span>
+              <input id="name-input" name="name" type="text" maxlength="32" placeholder="Pruth" required />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input
+                id="email-input"
+                name="email"
+                type="email"
+                maxlength="64"
+                placeholder="you@example.com"
+                required
+              />
+            </label>
+            <button class="button button--primary" type="submit">Enter app</button>
+          </form>
+        </section>
+
+        <section class="app-shell hidden" id="app-shell">
+          <aside class="surface sidebar">
+            <div class="sidebar__top">
+              <p class="section-kicker">Your Session</p>
+              <div class="profile-card">
+                <div>
+                  <p class="profile-card__name" id="profile-name"></p>
+                  <p class="profile-card__meta" id="profile-email"></p>
+                </div>
+                <button class="button button--ghost" id="sign-out-button" type="button">Sign out</button>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="section-heading section-heading--tight">
+                <h3>Your groups</h3>
+                <p>Each group is a private cricket circle with its own rooms and members.</p>
+              </div>
+              <div id="group-list" class="group-list"></div>
+            </div>
+          </aside>
+
+          <section class="main-column">
+            <div class="surface quick-actions">
+              <div class="section-heading section-heading--tight">
+                <p class="section-kicker">Dashboard</p>
+                <h2>Organize the next match</h2>
+                <p>Set up your private friend group, send an invite, and create match rooms manually.</p>
+              </div>
+
+              <div class="action-grid">
+                <form id="create-group-form" class="card-form card-form--tall">
+                  <h3>Create a private group</h3>
+                  <label class="field">
+                    <span>Group name</span>
+                    <input name="groupName" type="text" maxlength="40" placeholder="The Slip Cordon" required />
+                  </label>
+                  <label class="field">
+                    <span>Short description</span>
+                    <textarea
+                      name="groupDescription"
+                      rows="3"
+                      maxlength="140"
+                      placeholder="Friends who watch ICC tournaments together."
+                    ></textarea>
+                  </label>
+                  <button class="button button--primary" type="submit">Create group</button>
+                </form>
+
+                <form id="join-group-form" class="card-form">
+                  <h3>Join with invite code</h3>
+                  <label class="field">
+                    <span>Invite code</span>
+                    <input name="inviteCode" type="text" maxlength="8" placeholder="AB12CD" required />
+                  </label>
+                  <button class="button button--secondary" type="submit">Join group</button>
+                </form>
+              </div>
+            </div>
+
+            <section class="surface workspace" id="workspace">
+              <div class="workspace__empty" id="workspace-empty">
+                <p class="section-kicker">Private Circle</p>
+                <h2>Select a group to manage members and match rooms.</h2>
+                <p>Create a group or join one with an invite code to get started.</p>
+              </div>
+
+              <div class="workspace__content hidden" id="workspace-content">
+                <div class="workspace__header">
+                  <div>
+                    <p class="section-kicker">Selected Group</p>
+                    <h2 id="group-title"></h2>
+                    <p id="group-description" class="muted"></p>
+                  </div>
+                  <div class="invite-box">
+                    <p class="invite-box__label">Invite code</p>
+                    <div class="invite-box__value-row">
+                      <span id="invite-code-value"></span>
+                      <button class="button button--ghost" id="copy-invite-button" type="button">Copy</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="group-meta-grid">
+                  <section class="surface surface--inner">
+                    <div class="section-heading section-heading--tight">
+                      <h3>Members</h3>
+                      <p>Everyone currently inside this private circle.</p>
+                    </div>
+                    <div id="member-list" class="member-list"></div>
+                  </section>
+
+                  <section class="surface surface--inner">
+                    <div class="section-heading section-heading--tight">
+                      <h3>Create match room</h3>
+                      <p>Manual setup for upcoming matches your group wants to follow.</p>
+                    </div>
+                    <form id="match-room-form" class="stack">
+                      <div class="form-grid">
+                        <label class="field">
+                          <span>Team one</span>
+                          <input name="teamA" type="text" maxlength="28" placeholder="India" required />
+                        </label>
+                        <label class="field">
+                          <span>Team two</span>
+                          <input name="teamB" type="text" maxlength="28" placeholder="Australia" required />
+                        </label>
+                        <label class="field">
+                          <span>Format</span>
+                          <select name="format" required>
+                            <option value="Test">Test</option>
+                            <option value="ODI">ODI</option>
+                            <option value="T20">T20</option>
+                            <option value="T10">T10</option>
+                          </select>
+                        </label>
+                        <label class="field">
+                          <span>Tournament</span>
+                          <input name="tournament" type="text" maxlength="40" placeholder="Champions Trophy" required />
+                        </label>
+                        <label class="field">
+                          <span>Venue</span>
+                          <input name="venue" type="text" maxlength="40" placeholder="Ahmedabad" required />
+                        </label>
+                        <label class="field">
+                          <span>Start time</span>
+                          <input name="startTime" type="datetime-local" required />
+                        </label>
+                        <label class="field">
+                          <span>Status</span>
+                          <select name="status" required>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="live">Live</option>
+                            <option value="completed">Completed</option>
+                          </select>
+                        </label>
+                      </div>
+                      <button class="button button--primary" type="submit">Create room</button>
+                    </form>
+                  </section>
+                </div>
+
+                <section class="room-section">
+                  <div class="section-heading section-heading--tight">
+                    <p class="section-kicker">Match Rooms</p>
+                    <h3>Track what is upcoming, live, and finished</h3>
+                  </div>
+                  <div class="room-columns">
+                    <div class="room-column">
+                      <div class="room-column__header">
+                        <h4>Upcoming</h4>
+                        <span id="upcoming-count" class="badge">0</span>
+                      </div>
+                      <div id="upcoming-rooms" class="room-list"></div>
+                    </div>
+                    <div class="room-column">
+                      <div class="room-column__header">
+                        <h4>Live</h4>
+                        <span id="live-count" class="badge">0</span>
+                      </div>
+                      <div id="live-rooms" class="room-list"></div>
+                    </div>
+                    <div class="room-column">
+                      <div class="room-column__header">
+                        <h4>Completed</h4>
+                        <span id="completed-count" class="badge">0</span>
+                      </div>
+                      <div id="completed-rooms" class="room-list"></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <template id="group-item-template">
+      <button class="group-item" type="button">
+        <span class="group-item__name"></span>
+        <span class="group-item__meta"></span>
+      </button>
+    </template>
+
+    <template id="member-template">
+      <article class="member-card">
+        <div class="member-card__avatar"></div>
+        <div>
+          <p class="member-card__name"></p>
+          <p class="member-card__meta"></p>
+        </div>
+      </article>
+    </template>
+
+    <template id="room-card-template">
+      <article class="room-card">
+        <div class="room-card__top">
+          <span class="room-card__format"></span>
+          <select class="room-card__status-select" aria-label="Update room status">
+            <option value="upcoming">Upcoming</option>
+            <option value="live">Live</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <h5 class="room-card__title"></h5>
+        <p class="room-card__details"></p>
+        <div class="room-card__footer">
+          <span class="room-card__time"></span>
+          <span class="room-card__tournament"></span>
+        </div>
+      </article>
+    </template>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
